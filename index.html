@@ -185,24 +185,6 @@ footer.site .wrap{align-items:center}
 .anim .sample.reveal.in svg, .anim .sample.reveal.in .photo{animation:stamp .55s cubic-bezier(.2,.8,.3,1.2) both; animation-delay:calc(var(--d, 0) * 120ms + 150ms)}
 @keyframes stamp{0%{opacity:0; transform:scale(1.35) rotate(-4deg); filter:blur(2px)} 60%{opacity:1; transform:scale(.96) rotate(0); filter:blur(0)} 100%{opacity:1; transform:scale(1) rotate(0)}}
 @media (prefers-reduced-motion: reduce){.sample, .product, .sample .photo img, .product img, .gallery img{transition:none} .sample:hover, .product:hover{transform:none}}
-/* Tilted auto-scrolling ribbon of tooling (photos if uploaded, icons otherwise) */
-#catalog{overflow:hidden}
-.ribbon{width:112vw; margin:8px 0 44px calc(50% - 56vw); transform:rotate(-3deg); background:var(--ink); padding:14px 0; overflow:hidden}
-.ribbon .track{display:flex; gap:14px; width:max-content; animation:marquee 38s linear infinite}
-.ribbon:hover .track{animation-play-state:paused}
-.ribbon .ri{display:flex; align-items:center; gap:12px; background:var(--sheet); border-radius:12px; padding:8px 18px 8px 8px; white-space:nowrap}
-.ribbon .ri img, .ribbon .ri .ico{width:72px; height:72px; border-radius:8px; object-fit:cover; display:grid; place-items:center; background:var(--paper); color:var(--ink)}
-.ribbon .ri .ico svg{width:52px; height:52px}
-.ribbon .ri b{font-weight:500; font-size:.95rem}
-@keyframes marquee{to{transform:translateX(calc(-50% - 7px))}}
-@media (prefers-reduced-motion: reduce){.ribbon .track{animation:none} .ribbon{overflow-x:auto}}
-/* Cards enter at an angle and settle; on hover they follow the pointer */
-.products{perspective:1000px}
-.product{transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))}
-.anim .product.reveal{transform:perspective(900px) rotateY(-16deg) rotateX(6deg) translateY(24px)}
-.anim .product.reveal.in{transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.3,1), box-shadow .25s ease; transition-delay:calc(var(--d, 0) * 110ms)}
-.anim .product.reveal.in:hover{transition-delay:0s; transition-duration:.15s}
-.product:hover{transform:perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Печатки Поліграфія", "description": "Печатки, штампи й факсиміле в Луцьку за 30 хвилин. Макет, оснастки Colop і Trodat. вул. Винниченка, 23. Тел. 099 689 0377.", "telephone": "+380996890377", "address": {"@type": "PostalAddress", "streetAddress": "вул. Винниченка, 23, Луцьк, 43006", "addressLocality": "Луцьк", "addressCountry": "UA"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "13:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "13:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "13:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "13:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "13:00", "closes": "17:00"}]}</script>
 </head>
@@ -354,31 +336,6 @@ footer.site .wrap{align-items:center}
 <div><div class="label">Асортимент</div><h2>Оснастки</h2></div>
 <p>Оснастки Colop і Trodat: автоматичні, кишенькові та з датою. Покажемо всі на місці й підберемо під ваш бюджет.</p>
 </div>
-<div class="ribbon" aria-hidden="true"><div class="track"><div class="ri"><span class="ico"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M44 18 h32 a6 6 0 0 1 6 6 v34 h-44 v-34 a6 6 0 0 1 6 -6 z"/><path d="M30 58 h60 l6 30 h-72 z"/><ellipse cx="60" cy="96" rx="34" ry="8"/><path d="M50 30 h20"/>
-</svg></span><b>Автоматична кругла</b></div><div class="ri"><span class="ico"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M40 16 h40 a6 6 0 0 1 6 6 v36 h-52 v-36 a6 6 0 0 1 6 -6 z"/><path d="M20 58 h80 l6 28 h-92 z"/><rect x="14" y="86" width="92" height="14" rx="3"/><path d="M48 28 h24"/>
-</svg></span><b>Автоматична прямокутна</b></div><div class="ri"><span class="ico"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<rect x="26" y="34" width="68" height="56" rx="12"/><path d="M26 62 h68"/><circle cx="60" cy="48" r="6"/><path d="M40 90 v8 h40 v-8"/>
-</svg></span><b>Кишенькова</b></div><div class="ri"><span class="ico"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M30 58 h60 l6 30 h-72 z"/><path d="M44 18 h32 a6 6 0 0 1 6 6 v34 h-44 v-34 a6 6 0 0 1 6 -6 z"/><rect x="24" y="88" width="72" height="14" rx="3"/><path d="M36 95 h8 M52 95 h8 M68 95 h16"/><circle cx="60" cy="38" r="8"/><path d="M60 34 v4 l3 2"/>
-</svg></span><b>Датер</b></div><div class="ri"><span class="ico"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="60" cy="24" r="12"/><path d="M56 36 h8 l4 38 h-16 z"/><rect x="28" y="74" width="64" height="12" rx="3"/><rect x="34" y="86" width="52" height="10" rx="2"/>
-</svg></span><b>Ручна оснастка</b></div><div class="ri"><span class="ico"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<rect x="18" y="62" width="60" height="34" rx="5"/><rect x="24" y="68" width="48" height="22" rx="3"/><path d="M90 40 h14 v56 h-14 z"/><path d="M93 40 v-10 h8 v10"/><path d="M90 60 h14"/>
-</svg></span><b>Фарба і подушки</b></div><div class="ri"><span class="ico"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M44 18 h32 a6 6 0 0 1 6 6 v34 h-44 v-34 a6 6 0 0 1 6 -6 z"/><path d="M30 58 h60 l6 30 h-72 z"/><ellipse cx="60" cy="96" rx="34" ry="8"/><path d="M50 30 h20"/>
-</svg></span><b>Автоматична кругла</b></div><div class="ri"><span class="ico"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M40 16 h40 a6 6 0 0 1 6 6 v36 h-52 v-36 a6 6 0 0 1 6 -6 z"/><path d="M20 58 h80 l6 28 h-92 z"/><rect x="14" y="86" width="92" height="14" rx="3"/><path d="M48 28 h24"/>
-</svg></span><b>Автоматична прямокутна</b></div><div class="ri"><span class="ico"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<rect x="26" y="34" width="68" height="56" rx="12"/><path d="M26 62 h68"/><circle cx="60" cy="48" r="6"/><path d="M40 90 v8 h40 v-8"/>
-</svg></span><b>Кишенькова</b></div><div class="ri"><span class="ico"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M30 58 h60 l6 30 h-72 z"/><path d="M44 18 h32 a6 6 0 0 1 6 6 v34 h-44 v-34 a6 6 0 0 1 6 -6 z"/><rect x="24" y="88" width="72" height="14" rx="3"/><path d="M36 95 h8 M52 95 h8 M68 95 h16"/><circle cx="60" cy="38" r="8"/><path d="M60 34 v4 l3 2"/>
-</svg></span><b>Датер</b></div><div class="ri"><span class="ico"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="60" cy="24" r="12"/><path d="M56 36 h8 l4 38 h-16 z"/><rect x="28" y="74" width="64" height="12" rx="3"/><rect x="34" y="86" width="52" height="10" rx="2"/>
-</svg></span><b>Ручна оснастка</b></div><div class="ri"><span class="ico"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<rect x="18" y="62" width="60" height="34" rx="5"/><rect x="24" y="68" width="48" height="22" rx="3"/><path d="M90 40 h14 v56 h-14 z"/><path d="M93 40 v-10 h8 v10"/><path d="M90 60 h14"/>
-</svg></span><b>Фарба і подушки</b></div></div></div>
 <div class="products">
 <article class="product reveal" style="--d:0">
 <div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -519,19 +476,6 @@ src="https://www.google.com/maps?q=%D0%9F%D0%B5%D1%87%D0%B0%D1%82%D0%BA%D0%B8%20
 <span>вул. Винниченка, 23, Луцьк, 43006 · 099 689 0377</span>
 </div>
 </footer>
-<script>
-// Gentle 3D tilt of assortment cards following the pointer (mouse only).
-(function(){
-if(!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-document.querySelectorAll('.product').forEach(function(card){
-card.addEventListener('pointermove', function(e){
-var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-card.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg'); card.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
-});
-card.addEventListener('pointerleave', function(){ card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); });
-});
-})();
-</script>
 <script>
 // Reveal cards on scroll: samples get a "stamp press" effect, the rest fade up.
 (function(){
