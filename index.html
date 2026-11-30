@@ -168,6 +168,23 @@ footer.site .wrap{align-items:center}
 /* Fade the pattern behind the hero text column so headings stay clean */
 .hero{background-image:linear-gradient(90deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 70%, transparent) 45%, transparent 75%), var(--pattern); background-size:auto, 420px 420px}
 @media (max-width:760px){#how, #reviews{background-size:300px 300px} .hero{background-image:linear-gradient(var(--paper) 35%, transparent 80%), var(--pattern); background-size:auto, 300px 300px}}
+/* Real photos inside sample cards */
+.sample .photo{height:170px; border-radius:10px; overflow:hidden; background:var(--paper)}
+.sample .photo img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease}
+.sample:hover .photo img, .product:hover img, .gallery figure:hover img{transform:scale(1.06)}
+.product img, .gallery img{transition:transform .5s ease}
+.product, .gallery figure{overflow:hidden}
+.gallery video{display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--paper)}
+.sample, .product{transition:box-shadow .25s ease, transform .25s ease}
+.sample:hover, .product:hover{box-shadow:0 10px 28px -14px color-mix(in srgb, var(--ink) 45%, transparent); transform:translateY(-3px)}
+/* Scroll reveal (only when JS enabled it and motion is allowed) */
+.anim .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; transition-delay:calc(var(--d, 0) * 90ms)}
+.anim .reveal.in{opacity:1; transform:none}
+/* Stamp press: the impression lands slightly oversized and settles */
+.anim .sample.reveal svg, .anim .sample.reveal .photo{opacity:0; transform:scale(1.35) rotate(-4deg)}
+.anim .sample.reveal.in svg, .anim .sample.reveal.in .photo{animation:stamp .55s cubic-bezier(.2,.8,.3,1.2) both; animation-delay:calc(var(--d, 0) * 120ms + 150ms)}
+@keyframes stamp{0%{opacity:0; transform:scale(1.35) rotate(-4deg); filter:blur(2px)} 60%{opacity:1; transform:scale(.96) rotate(0); filter:blur(0)} 100%{opacity:1; transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion: reduce){.sample, .product, .sample .photo img, .product img, .gallery img{transition:none} .sample:hover, .product:hover{transform:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Печатки Поліграфія", "description": "Печатки, штампи й факсиміле в Луцьку за 30 хвилин. Макет, оснастки Colop і Trodat. вул. Винниченка, 23. Тел. 099 689 0377.", "telephone": "+380996890377", "address": {"@type": "PostalAddress", "streetAddress": "вул. Винниченка, 23, Луцьк, 43006", "addressLocality": "Луцьк", "addressCountry": "UA"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "13:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "13:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "13:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "13:00", "closes": "17:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "12:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "13:00", "closes": "17:00"}]}</script>
 </head>
@@ -255,7 +272,7 @@ footer.site .wrap{align-items:center}
 <p>Так виглядають типові відбитки. Дані на взірцях вигадані: ваш макет зробимо з вашими реквізитами або логотипом.</p>
 </div>
 <div class="samples">
-<figure class="sample"><svg viewBox="0 0 200 200" role="img" aria-label="Взірець: Печатка ФОП" style="color:#1F2A86">
+<figure class="sample reveal" style="--d:0"><svg viewBox="0 0 200 200" role="img" aria-label="Взірець: Печатка ФОП" style="color:#1F2A86">
 <defs><path id="sr0" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0"/></defs>
 <g filter="url(#ink2)" transform="rotate(-4 100 100)" fill="none" stroke="currentColor">
 <circle cx="100" cy="100" r="94" stroke-width="3.5"/>
@@ -267,7 +284,7 @@ footer.site .wrap{align-items:center}
 <text x="100" y="119.33333333333333" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-weight="600" font-size="11.5" fill="currentColor" stroke="none">ІПН 0000000000</text>
 </g>
 </svg><figcaption><b>Печатка ФОП</b><span>Кругла, Ø 40 мм</span></figcaption></figure>
-<figure class="sample"><svg viewBox="0 0 200 200" role="img" aria-label="Взірець: Печатка ТОВ" style="color:#1F2A86">
+<figure class="sample reveal" style="--d:1"><svg viewBox="0 0 200 200" role="img" aria-label="Взірець: Печатка ТОВ" style="color:#1F2A86">
 <defs><path id="sr1" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0"/></defs>
 <g filter="url(#ink2)" transform="rotate(3 100 100)" fill="none" stroke="currentColor">
 <circle cx="100" cy="100" r="94" stroke-width="3.5"/>
@@ -279,7 +296,7 @@ footer.site .wrap{align-items:center}
 <text x="100" y="119.33333333333333" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-weight="600" font-size="11.5" fill="currentColor" stroke="none">00000000</text>
 </g>
 </svg><figcaption><b>Печатка ТОВ</b><span>Кругла, Ø 40 мм</span></figcaption></figure>
-<figure class="sample"><svg viewBox="0 0 200 200" role="img" aria-label="Взірець: Печатка лікаря" style="color:#3A2F8F">
+<figure class="sample reveal" style="--d:2"><svg viewBox="0 0 200 200" role="img" aria-label="Взірець: Печатка лікаря" style="color:#3A2F8F">
 <defs><path id="sr2" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0"/></defs>
 <g filter="url(#ink2)" transform="rotate(-2 100 100)" fill="none" stroke="currentColor">
 <circle cx="100" cy="100" r="94" stroke-width="3.5"/>
@@ -290,7 +307,7 @@ footer.site .wrap{align-items:center}
 <text x="100" y="113.66666666666667" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-weight="600" font-size="14" fill="currentColor" stroke="none">І. В.</text>
 </g>
 </svg><figcaption><b>Печатка лікаря</b><span>Кругла, Ø 30 мм</span></figcaption></figure>
-<figure class="sample"><svg viewBox="0 0 240 120" role="img" aria-label="Взірець: Штамп юриста" style="color:#1F2A86">
+<figure class="sample reveal" style="--d:0"><svg viewBox="0 0 240 120" role="img" aria-label="Взірець: Штамп юриста" style="color:#1F2A86">
 <g filter="url(#ink2)" transform="rotate(2.5 120 60)" fill="none" stroke="currentColor">
 <rect x="8" y="14" width="224" height="92" rx="6" stroke-width="3.5"/>
 <rect x="14" y="20" width="212" height="80" rx="3" stroke-width="1"/>
@@ -299,7 +316,7 @@ footer.site .wrap{align-items:center}
 <text x="120" y="88.0" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-weight="500" font-size="12"  fill="currentColor" stroke="none">м. Луцьк</text>
 </g>
 </svg><figcaption><b>Штамп юриста</b><span>Прямокутний, 58×22 мм</span></figcaption></figure>
-<figure class="sample"><svg viewBox="0 0 240 120" role="img" aria-label="Взірець: Штамп «Оплачено»" style="color:#B3261E">
+<figure class="sample reveal" style="--d:1"><svg viewBox="0 0 240 120" role="img" aria-label="Взірець: Штамп «Оплачено»" style="color:#B3261E">
 <g filter="url(#ink2)" transform="rotate(-1.5 120 60)" fill="none" stroke="currentColor">
 <rect x="8" y="14" width="224" height="92" rx="6" stroke-width="3.5"/>
 <rect x="14" y="20" width="212" height="80" rx="3" stroke-width="1"/>
@@ -308,7 +325,7 @@ footer.site .wrap{align-items:center}
 <text x="120" y="88.0" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-weight="500" font-size="12"  fill="currentColor" stroke="none">Касир ________</text>
 </g>
 </svg><figcaption><b>Штамп «Оплачено»</b><span>З датою, 41×24 мм</span></figcaption></figure>
-<figure class="sample"><svg viewBox="0 0 240 120" role="img" aria-label="Взірець: Факсиміле" style="color:#1F2A86">
+<figure class="sample reveal" style="--d:2"><svg viewBox="0 0 240 120" role="img" aria-label="Взірець: Факсиміле" style="color:#1F2A86">
 <g filter="url(#ink2)" fill="none" stroke="currentColor" stroke-linecap="round">
 <text x="120" y="70" text-anchor="middle" font-family="Caveat, 'Segoe Script', cursive" font-size="50" fill="currentColor" stroke="none" transform="rotate(-6 120 60)">О. Іваненко</text>
 <path d="M40 92 C 90 80, 150 98, 214 76" stroke-width="2.5"/>
@@ -320,42 +337,42 @@ footer.site .wrap{align-items:center}
 <p>Оснастки Colop і Trodat: автоматичні, кишенькові та з датою. Покажемо всі на місці й підберемо під ваш бюджет.</p>
 </div>
 <div class="products">
-<article class="product">
+<article class="product reveal" style="--d:0">
 <div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <path d="M44 18 h32 a6 6 0 0 1 6 6 v34 h-44 v-34 a6 6 0 0 1 6 -6 z"/><path d="M30 58 h60 l6 30 h-72 z"/><ellipse cx="60" cy="96" rx="34" ry="8"/><path d="M50 30 h20"/>
 </svg></div>
 <h3>Автоматична кругла</h3><p>Найпопулярніша оснастка для печаток ФОП і ТОВ. Фарба подається сама, відбиток рівний.</p>
 <div class="meta"><span>Ø 30–45 мм</span></div>
 </article>
-<article class="product">
+<article class="product reveal" style="--d:1">
 <div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <path d="M40 16 h40 a6 6 0 0 1 6 6 v36 h-52 v-36 a6 6 0 0 1 6 -6 z"/><path d="M20 58 h80 l6 28 h-92 z"/><rect x="14" y="86" width="92" height="14" rx="3"/><path d="M48 28 h24"/>
 </svg></div>
 <h3>Автоматична прямокутна</h3><p>Для штампів з реквізитами, адресою чи написами «Оплачено», «Копія вірна».</p>
 <div class="meta"><span>від 38×14 до 70×30 мм</span></div>
 </article>
-<article class="product">
+<article class="product reveal" style="--d:2">
 <div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <rect x="26" y="34" width="68" height="56" rx="12"/><path d="M26 62 h68"/><circle cx="60" cy="48" r="6"/><path d="M40 90 v8 h40 v-8"/>
 </svg></div>
 <h3>Кишенькова</h3><p>Компактна оснастка з кришкою. Зручно носити в сумці чи кишені.</p>
 <div class="meta"><span>Ø 30–40 мм, 47×18 мм</span></div>
 </article>
-<article class="product">
+<article class="product reveal" style="--d:0">
 <div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <path d="M30 58 h60 l6 30 h-72 z"/><path d="M44 18 h32 a6 6 0 0 1 6 6 v34 h-44 v-34 a6 6 0 0 1 6 -6 z"/><rect x="24" y="88" width="72" height="14" rx="3"/><path d="M36 95 h8 M52 95 h8 M68 95 h16"/><circle cx="60" cy="38" r="8"/><path d="M60 34 v4 l3 2"/>
 </svg></div>
 <h3>Датер</h3><p>Штамп зі змінною датою для бухгалтерії, складу й документообігу.</p>
 <div class="meta"><span>з рамкою або без</span></div>
 </article>
-<article class="product">
+<article class="product reveal" style="--d:1">
 <div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <circle cx="60" cy="24" r="12"/><path d="M56 36 h8 l4 38 h-16 z"/><rect x="28" y="74" width="64" height="12" rx="3"/><rect x="34" y="86" width="52" height="10" rx="2"/>
 </svg></div>
 <h3>Ручна оснастка</h3><p>Найдешевший варіант для рідкого використання. Потребує штемпельної подушки.</p>
 <div class="meta"><span>будь-який розмір</span></div>
 </article>
-<article class="product">
+<article class="product reveal" style="--d:2">
 <div class="pic"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <rect x="18" y="62" width="60" height="34" rx="5"/><rect x="24" y="68" width="48" height="22" rx="3"/><path d="M90 40 h14 v56 h-14 z"/><path d="M93 40 v-10 h8 v10"/><path d="M90 60 h14"/>
 </svg></div>
@@ -459,6 +476,16 @@ src="https://www.google.com/maps?q=%D0%9F%D0%B5%D1%87%D0%B0%D1%82%D0%BA%D0%B8%20
 <span>вул. Винниченка, 23, Луцьк, 43006 · 099 689 0377</span>
 </div>
 </footer>
+<script>
+// Reveal cards on scroll: samples get a "stamp press" effect, the rest fade up.
+(function(){
+var els = document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){ return; }
+document.documentElement.classList.add('anim');
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -10% 0px', threshold:.15});
+els.forEach(function(el){ io.observe(el); });
+})();
+</script>
 <script>
 (function(){
 // Open/closed indicator in Kyiv time, driven by the hours from the content file
